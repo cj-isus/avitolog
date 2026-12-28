@@ -85,8 +85,11 @@ export function estimate(target: Listing, all: Listing[]): AskingEstimate {
     rows.find((listing) => listingIdentity(listing) === identity) ??
     normalizeListing(target);
   const comparable = rows.filter((listing) => isComparable(listing, current));
-  const comparableIds = comparable.map((listing) => listing.id);
+  return askingStatistics(comparable);
+}
 
+export function askingStatistics(comparable: readonly { id: string; askingPrice: number }[]): AskingEstimate {
+  const comparableIds = comparable.map((listing) => listing.id);
   if (comparable.length < 3)
     return {
       status: "insufficient_data",

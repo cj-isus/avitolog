@@ -7,10 +7,14 @@
     "node": ">=22.12.0"
   },
   "scripts": {
+    "demo": "vite --config vite.demo.config.ts",
+    "build:demo": "vite build --config vite.demo.config.ts && node scripts/pack-demo.mjs",
+    "serve:demo": "vite preview --config vite.demo.config.ts",
+    "build:landing": "npm run build:demo && node --experimental-strip-types scripts/build-landing.ts",
     "prepare": "wxt prepare",
     "build": "wxt build",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test tests/pipeline.test.ts",
+    "test": "node --experimental-strip-types --test tests/pipeline.test.ts tests/rent-demo.test.ts",
     "preview": "vite --config vite.preview.config.ts --host 127.0.0.1",
     "build:preview": "vite build --config vite.preview.config.ts",
     "zip": "wxt zip",

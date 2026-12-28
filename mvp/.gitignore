@@ -1,3 +1,5 @@
 .wxt/
 .output/
 preview-dist/
+demo-dist/
+site-dist/

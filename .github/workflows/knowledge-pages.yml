@@ -1,4 +1,4 @@
-name: Publish knowledge graph
+name: Publish Avitolog and knowledge graph
 
 on:
   push:
@@ -7,6 +7,7 @@ on:
       - 'research/**'
       - 'README.md'
       - 'knowledge-site/**'
+      - 'landing/**'
       - 'mvp/**'
       - 'design/**'
       - '.github/workflows/knowledge-pages.yml'
@@ -74,10 +75,18 @@ jobs:
           npm run build
           npm run build:preview
           npm run licenses:check -- --require-bundle-report
+          npm run build:landing
       - name: Package the standalone web preview
         run: |
           mkdir -p .knowledge-engine/public/prototype
           cp -R source/mvp/preview-dist/. .knowledge-engine/public/prototype/
+      - name: Keep the knowledge graph and publish the rental guide at the root
+        run: |
+          mv .knowledge-engine/public/index.html .knowledge-engine/public/map.html
+          cp -R source/mvp/site-dist/. .knowledge-engine/public/
+          test -s .knowledge-engine/public/demo/index.html
+          test -s .knowledge-engine/public/map.html
+          test -s .knowledge-engine/public/index.html
       - name: Upload the Pages site
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:
