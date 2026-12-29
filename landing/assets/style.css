@@ -149,7 +149,8 @@
 .city-page .city-pin:focus-visible { outline-color:#fff; border-radius:18px; }
 .city-pin:hover { z-index:2; filter:drop-shadow(0 7px 12px #07162e70); }
 @media(prefers-reduced-motion:no-preference) {
-  html { scroll-behavior:smooth; }
+  /* Keep native deep links instant until the saved comparison has its final height. */
+  html:has(.city-page #workspace-content) { scroll-behavior:smooth; }
   .city-pin, .city-pin .pin-label, .pin-dot, .action, .action svg { transition:transform .2s ease,background-color .2s ease,filter .2s ease; }
   .city-pin:is(:hover,:focus-visible) .pin-photo { transition:opacity .17s ease,transform .17s ease; }
   .city-pin:hover .pin-label,.city-pin:focus-visible .pin-label { transform:translateY(-5px); }
