@@ -23,3 +23,21 @@ mast.addEventListener("keydown", event => {
     switcher.focus();
   }
 });
+
+const copyAddress = document.querySelector(".copy-address button");
+if (copyAddress) {
+  const address = document.querySelector(".copy-address code");
+  const label = copyAddress.querySelector("span");
+  let reset;
+  copyAddress.addEventListener("click", async () => {
+    clearTimeout(reset);
+    try {
+      await navigator.clipboard.writeText(address.textContent);
+      label.textContent = "Скопировано";
+    } catch {
+      window.getSelection()?.selectAllChildren(address);
+      label.textContent = "Выделено";
+    }
+    reset = setTimeout(() => { label.textContent = "Копировать"; }, 2600);
+  });
+}

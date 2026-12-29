@@ -3,33 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#e0f1ff">
-  <title>Авитолог — сравнение квартир в аренду</title>
-  <meta name="description" content="Сравните три квартиры в Москве. Проверьте, хватит ли денег на въезд с залогом и комиссией и сколько вы заплатите за год.">
-  <link rel="icon" href="./assets/house.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#e5f2ff">
+  <title>Авитолог — помощник покупателя на Авито</title>
+  <meta name="description" content="Соберите объявления, сравните товары с учётом доставки и подготовьте предложение продавцу. Интерактивный пример и установка расширения Авитолог для Chrome.">
+  <link rel="icon" href="./assets/avitolog.svg" type="image/svg+xml">
   <link rel="canonical" href="https://cj-isus.github.io/avitolog/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:title" content="Авитолог — какую квартиру снять?">
-  <meta property="og:description" content="Сравните три квартиры по сумме на въезд и расходам за год.">
+  <meta property="og:title" content="Авитолог — от поиска товара до торга">
+  <meta property="og:description" content="Посмотрите, как сравнить объявления, уточнить условия и договориться о цене. Демо и расширение для Chrome.">
   <!-- social-cover -->
-  <script type="module" src="../mvp/demo/main.tsx"></script>
+  <script type="module" src="../mvp/demo/showcase.tsx"></script>
   <script type="module" src="./assets/landing.js"></script>
   <link rel="stylesheet" href="./assets/style.css">
+  <link rel="stylesheet" href="./assets/product.css">
 </head>
-<body class="city-page" id="top">
-  <a class="skip-city" href="#compare">Перейти к сравнению</a>
+<body id="top" class="city-page shop-page">
+  <a class="skip-city" href="#main">К содержанию</a>
   <header class="mast">
     <div class="page-width mast-inner">
       <a class="wordmark" href="./" aria-label="Авитолог, главная">
-        <img src="./assets/house.svg" alt="" width="37" height="37">Авитолог
+        <img src="./assets/avitolog.svg" alt="" width="37" height="37">Авитолог
       </a>
       <button class="menu-switch" aria-label="Меню" aria-expanded="false" aria-controls="main-menu" hidden>
         <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h18"/><path d="M3 16h18"/></svg>
       </button>
       <nav id="main-menu" aria-label="Навигация">
-        <a href="#compare">Сравнение</a>
-        <a href="#start">Как пользоваться</a>
+        <a href="#how">Как работает</a>
+        <a href="#demo">Демо</a>
+        <a href="#install">Установка</a>
         <a href="#faq">Вопросы</a>
       </nav>
       <a class="source" href="https://github.com/cj-isus/avitolog">
@@ -39,79 +41,110 @@
       </a>
     </div>
   </header>
-  <main>
-    <section class="city" aria-labelledby="city-title">
-      <picture class="city-art">
-        <source media="(max-width: 640px)" srcset="./assets/moscow-mobile.webp" width="971" height="1619">
-        <img src="./assets/moscow.webp" alt="" width="1774" height="887" fetchpriority="high">
-      </picture>
-      <div class="city-copy">
-        <h1 id="city-title">Какую квартиру снять?</h1>
-        <p>На метках — суммы при въезде. Нажмите на&nbsp;цену, чтобы увидеть аренду, залог и&nbsp;комиссию.</p>
-        <a class="action" href="#compare">Сравнить квартиры
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>
-        </a>
+  <main id="main" tabindex="-1">
+    <section class="shop-hero" aria-labelledby="hero-title">
+      <div class="shop-picture">
+        <img src="./assets/market.webp" width="1402" height="1122" alt="В коробке у окна лежат ноутбук, наушники и фотоаппарат. Из-за них выглядывает рыжий кот." fetchpriority="high">
+        <div class="speech" aria-label="Пример торга">
+          <span>За 36&nbsp;000&nbsp;₽ отдадите?</span>
+          <span>Могу за 36&nbsp;500&nbsp;₽</span>
+        </div>
       </div>
-      <nav id="city-prices" aria-label="Квартиры и суммы при въезде"></nav>
-    </section>
-    <section class="compare-wrap" id="compare" tabindex="-1" aria-label="Сравнение квартир">
-      <div id="root"></div>
-      <noscript><p>Включите JavaScript, чтобы менять условия аренды. Ниже есть пример расчёта.</p></noscript>
-    </section>
-    <section class="walkthrough" id="start" aria-labelledby="start-title">
-      <div class="page-width walk-layout">
-        <figure>
-          <img loading="lazy" src="./assets/new-home.webp" width="1122" height="1402" alt="Рыжий кот на коробке у открытого окна. Внизу тот же московский двор.">
-        </figure>
-        <div class="walk-copy">
-          <h2 id="start-title">Как пользоваться</h2>
-          <p>Допустим, вы ищете квартиру на год. На&nbsp;первый платёж есть 125&nbsp;000&nbsp;₽.</p>
-          <ol>
-            <li><h3>Проверьте сумму на въезд</h3>
-              <p>С учётом залога и комиссии на «Профсоюзной» понадобится 120&nbsp;000&nbsp;₽. На «Академической» не хватит 5&nbsp;000&nbsp;₽.</p>
-            </li>
-            <li><h3>Узнайте комиссию</h3>
-              <p>Под карточками есть вопрос собственнику. Допустим, на «Соколе» комиссия составит 50% от&nbsp;месячной платы. Нажмите «Указать», выберите 50% и нажмите «Применить».</p>
-            </li>
-            <li><h3>Смените срок аренды</h3>
-              <p>Въезд в обе квартиры стоит 120&nbsp;000&nbsp;₽. На месяц выгоднее «Профсоюзная». С&nbsp;третьего месяца выигрывает «Сокол».</p>
-              <table class="example-cost">
-                <caption class="visually-hidden">Расходы после возврата залога при комиссии 50% на «Соколе»</caption>
-                <thead><tr><th scope="col">Метро</th><th scope="col">За месяц</th><th scope="col">За год</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row">Профсоюзная</th><td><strong>60&nbsp;000&nbsp;₽</strong></td><td>720&nbsp;000&nbsp;₽</td></tr>
-                  <tr><th scope="row">Сокол</th><td>72&nbsp;000&nbsp;₽</td><td><strong>600&nbsp;000&nbsp;₽</strong></td></tr>
-                </tbody>
-              </table>
-            </li>
-          </ol>
-          <a class="ink-link" href="#river">Перейти к «Соколу» <span aria-hidden="true">↑</span></a>
+      <div class="page-width hero-frame">
+        <div class="hero-info">
+          <h1 id="hero-title">От поиска товара <span>до торга</span></h1>
+          <p>Авитолог сравнит объявления с&nbsp;учётом доставки, подскажет, что спросить у&nbsp;продавца, и&nbsp;рассчитает цену для торга.</p>
+          <div class="hero-links">
+            <a class="shop-button" href="#install"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="M12 8h9.1M8.54 14 4 6.15M15.46 14l-4.6 7.8"/></svg>Установить в Chrome</a>
+            <a class="shop-button light" href="#demo" aria-label="Попробовать демо"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5a1 1 0 0 1 1.6-.8l11 7a1 1 0 0 1 0 1.6l-11 7A1 1 0 0 1 7 19z" fill="currentColor"/></svg><span><span>Попробовать </span>демо</span></a>
+          </div>
         </div>
       </div>
     </section>
-    <section class="page-width faq-grid" id="faq" aria-labelledby="faq-title">
+
+    <section id="how" class="page-width flow" aria-labelledby="flow-title">
+      <h2 id="flow-title">Как работает Авитолог</h2>
+      <ol>
+        <li><span><svg width="28" height="28" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></span><h3>Поиск</h3><p>Задайте товар, бюджет и требования. Откройте поиск на Авито и добавьте подходящие объявления в подбор.</p></li>
+        <li><span><svg width="28" height="28" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 16V9m7 7V4m7 12v-5"/></svg></span><h3>Сравнение</h3><p>Авитолог прибавит доставку и доплаты к цене. Если данных не хватает, он покажет, что стоит уточнить.</p></li>
+        <li><span><svg width="28" height="28" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14a3 3 0 0 1-3 3H9l-6 4V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3zM7 8h10M7 12h6"/></svg></span><h3>Переписка</h3><p>Скопируйте готовый вопрос в чат продавца. Внесите ответ и новые условия, чтобы пересчитать стоимость.</p></li>
+        <li><span><svg width="28" height="28" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4a1 1 0 0 1 1-1h8l9 9a1.6 1.6 0 0 1 0 2l-7 7a1.6 1.6 0 0 1-2 0l-9-9z"/><circle cx="8" cy="8" r="1.3"/></svg></span><h3>Торг</h3><p>Авитолог подскажет, сколько предложить с учётом бюджета и других вариантов. Решение и отправка сообщения остаются за вами.</p></li>
+      </ol>
+    </section>
+
+    <section id="demo" class="showcase" aria-labelledby="demo-title">
+      <div class="page-width">
+        <h2 id="demo-title">Попробуйте договориться о цене</h2>
+        <p class="lead">Выберите товар и пройдите переговоры. В демо объявления и ответы продавцов вымышлены.</p>
+        <div id="examples"><noscript>Для интерактивного сравнения включите JavaScript.</noscript></div>
+        <div class="after-demo">
+          <a href="./app/" class="go-link">Начать свой подбор <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+          <a href="./rent/" class="go-link rent-link"><img src="./assets/moscow.webp" loading="lazy" width="64" height="40" alt="">Пример с арендой жилья <svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <div id="start"></div>
+    <section id="install" class="page-width install" aria-labelledby="install-title">
+      <div class="install-info">
+        <h2 id="install-title">Установка в Chrome</h2>
+        <p class="lead">Для компьютера с Chrome 116 или новее. Расширение устанавливается вручную из&nbsp;ZIP-архива.</p>
+        <a class="shop-button get-zip" download="avitolog-chrome.zip" href="./download/avitolog-chrome.zip"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Скачать расширение <span>ZIP</span></a>
+        <ol class="install-steps">
+          <li><h3>Распакуйте архив</h3>
+            <p>Сохраните папку в постоянном месте. Внутри должен лежать <code>manifest.json</code>. После установки оставьте папку на диске.</p>
+          </li>
+          <li><h3>Откройте страницу расширений</h3>
+            <p>Скопируйте адрес в новую вкладку Chrome и включите «Режим разработчика».</p>
+            <div class="copy-address"><code>chrome://extensions</code><button type="button" aria-label="Скопировать адрес страницы расширений"><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M5 16H4a2 2 0 0 1-2-2V5a3 3 0 0 1 3-3h9a2 2 0 0 1 2 2v1"/></svg><span aria-live="polite">Копировать</span></button></div>
+          </li>
+          <li><h3>Выберите распакованную папку</h3>
+            <p>Нажмите «Загрузить распакованное расширение». Укажите папку с <code>manifest.json</code>. В списке появится «Авитолог · Покупатель».</p>
+          </li>
+          <li><h3>Откройте Авитолог</h3>
+            <p>В меню расширений <svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h5a3 3 0 1 1 6 0h4v5a3 3 0 1 1 0 6v4h-5a3 3 0 1 0-6 0H4v-5a3 3 0 1 0 0-6z"/></svg> закрепите значок и нажмите на него. В боковой панели укажите товар, бюджет и требования. Нажмите «Создать подбор».</p>
+          </li>
+        </ol>
+      </div>
+      <div class="install-visual">
+        <figure aria-label="Пример расположения настроек расширений Chrome">
+          <div class="chrome-top"><i></i><i></i><i></i><span>chrome://extensions</span></div>
+          <div class="chrome-title"><strong>Расширения</strong><span>Режим разработчика <b></b></span></div>
+          <div class="chrome-action"><span>Загрузить распакованное расширение</span><svg width="36" height="36" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path fill="#142541" stroke="white" d="m3 3 7 18 3-8 8-3Z"/></svg></div>
+          <div class="chrome-extension"><img src="./assets/avitolog.svg" width="31" height="31" alt=""><div>Авитолог · Покупатель<small>Сравнение товаров и торг</small></div><b></b></div>
+        </figure>
+        <div class="install-note"><h3>Как добавить объявление</h3>
+          <p>Нажмите «Искать на Авито». Откройте объявление и нажмите значок Авитолога на этой вкладке. Выберите «Из открытой вкладки», проверьте поля и сохраните. Если чтение недоступно, выберите «Вручную».</p>
+          <p>Скопируйте вопрос из карточки и отправьте его в чате продавца. Нажмите «Ответ и условия», внесите ответ и обновите суммы. Авитолог пересчитает итог и предложит следующий шаг.</p>
+          <a class="go-link" href="./app/">Открыть без установки <svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="page-width faq-grid" aria-labelledby="faq-title">
       <h2 id="faq-title">Частые вопросы</h2>
       <div>
-        <details><summary>Почему залог учитывается только при въезде?</summary>
-          <p>Залог вносят при подписании договора. Для этого примера мы предполагаем, что его вернут полностью. Поэтому расходы за срок включают только аренду за все месяцы и разовую комиссию. Коммунальные и другие доплаты в примере равны нулю.</p></details>
-        <details><summary>Откуда берётся сумма «от 96 000 ₽»?</summary>
-          <p>На «Соколе» аренда и залог стоят по 48&nbsp;000&nbsp;₽. Комиссию ещё предстоит узнать. Пока сумма неизвестна, квартира не участвует в выборе самого выгодного варианта.</p></details>
-        <details><summary>Что делать, если собственник назвал другую цену?</summary>
-          <p>Нажмите на комиссию и введите новое значение. Если обе суммы требуют проверки, поставьте галочку под полем ввода и примените изменение. В вопросе собственнику появятся обе версии. Когда получите ответ, введите подтверждённую сумму.</p></details>
-        <details><summary>Это реальные объявления?</summary>
-          <p>Три квартиры и условия аренды вымышлены. Авитолог работает с учебным примером, не подключается к Авито и не отправляет сообщения. Текст вопроса можно скопировать.</p></details>
-        <details><summary>Как вернуться к исходным условиям?</summary>
-          <p>Нажмите «Сбросить демо» в разделе сравнения. Изменения бюджета и комиссии хранятся в вашем браузере и обновятся во всех вкладках. Срок аренды выбирается в каждой вкладке отдельно.</p></details>
-        <details><summary>Можно пользоваться без интернета?</summary>
-          <p><a href="./demo/index.html" download="Avitolog.html">Скачайте сравнение одним HTML-файлом</a> и откройте его в браузере. Сохранение изменений между сеансами зависит от настроек браузера.</p></details>
+        <details><summary>Можно искать другие товары?</summary>
+          <p>Да. Введите свой запрос, например «кофемашина» или «письменный стол». Для каждого подбора задайте свой бюджет и требования. Авитолог откроет поиск по запросу на Авито. Вы сами выбираете объявления для сравнения.</p></details>
+        <details><summary>Авитолог сам пишет продавцам?</summary>
+          <p>На сайте продавца играет симулятор. В расширении Авитолог составляет вопросы и предлагает цену. Вы проверяете текст, копируете его в чат и отправляете сами. Внесите новые условия и ответ продавца в карточку, чтобы обновить сравнение.</p></details>
+        <details><summary>Откуда берётся цена для торга?</summary>
+          <p>Авитолог вычитает доставку и доплаты из бюджета, учитывает альтернативы и округляет предложение. Если продавец указал фиксированную цену, торг не предлагается. Встречная цена требует подтверждения.</p></details>
+        <details><summary>Что доступно расширению?</summary>
+          <p>Чтение отдельного объявления запускается по вашему нажатию. Расширение не запрашивает доступ ко всем сайтам, почте или личным сообщениям. Подборы хранятся в браузере. У веб-версии и расширения отдельные хранилища.</p></details>
+        <details><summary>Почему Chrome не принимает папку?</summary>
+          <p>Убедитесь, что архив распакован и выбран именно каталог с файлом <code>manifest.json</code>. Если режим разработчика отключён администратором или вы на телефоне, используйте <a href="./app/">веб-версию с ручным добавлением</a>.</p></details>
+        <details><summary>Как обновить расширение?</summary>
+          <p>Распакуйте новую версию в ту же папку. На странице <code>chrome://extensions</code> нажмите кнопку обновления у «Авитолог · Покупатель». <a href="https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world?hl=ru#load-unpacked">Инструкция Chrome</a>.</p></details>
       </div>
     </section>
   </main>
   <footer class="city-footer">
     <div class="page-width">
-      <a href="#top" class="wordmark" aria-label="Авитолог, наверх"><img src="./assets/house.svg" width="32" height="32" alt="">Авитолог</a>
-      <a href="./demo/">Отдельное демо</a>
-      <a href="./demo/index.html" download="Avitolog.html">Скачать HTML</a>
+      <a href="#top" class="wordmark" aria-label="Авитолог, наверх"><img src="./assets/avitolog.svg" width="31" height="31" alt="">Авитолог</a>
+      <a href="#install">Установка</a>
+      <a href="./app/">Мой подбор</a>
+      <a href="./rent/">Аренда</a>
       <a href="./map.html">База знаний</a>
       <a href="./prototype/">Первый прототип</a>
       <a href="https://github.com/cj-isus/avitolog">GitHub ↗</a>

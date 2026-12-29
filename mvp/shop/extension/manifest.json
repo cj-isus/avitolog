@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Авитолог · Покупатель",
+  "version": "1.0.0",
+  "description": "Сравните объявления с доставкой и доплатами, подготовьте вопросы продавцу и предложите свою цену.",
+  "minimum_chrome_version": "116",
+  "icons": { "128": "icon.png" },
+  "permissions": ["activeTab", "scripting", "sidePanel"],
+  "action": { "default_title": "Открыть Авитолог" },
+  "background": { "service_worker": "worker.js" },
+  "side_panel": { "default_path": "index.html" },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none'; base-uri 'none'"
+  }
+}

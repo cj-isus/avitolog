@@ -1,4 +1,5 @@
 import { build } from "vite";
+import { buildShop } from "./build-shop.ts";
 import { cp, mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
@@ -6,7 +7,6 @@ import assert from "node:assert/strict";
 const source = new URL("../../landing/", import.meta.url);
 const output = new URL("../site-dist/", import.meta.url);
 
-// Use the same React entry point, storage and pricing for both versions.
 // The static cover, navigation and guide stay visible before JS loads.
 await build({
   configFile: fileURLToPath(new URL("../vite.demo.config.ts", import.meta.url)),
@@ -16,6 +16,12 @@ await build({
     outDir: fileURLToPath(output),
     assetsInlineLimit: 0,
     assetsDir: "guide",
+    rolldownOptions: {
+      input: {
+        product: fileURLToPath(new URL("index.html", source)),
+        rent: fileURLToPath(new URL("rent/index.html", source)),
+      },
+    },
   },
 });
 
@@ -35,21 +41,30 @@ const page = await read("index.html");
 const assets = await readdir(new URL("guide/", output));
 const font = assets.find(name => name.endsWith(".woff2"));
 assert(font, "Missing Onest font");
-assert(page.includes("city-prices") && page.includes('id="root"'), "Missing app mount points");
-assert(!/<(script|img|source)\b[^>]*\bsrc(?:set)?="(?!\.\/guide\/)/i.test(page), "Unexpected external asset");
-for (const [, file] of page.matchAll(/(?:href|src|srcset)="\.\/guide\/([^"]+)"/g)) {
-  assert(file && assets.includes(file), "Broken asset reference: " + file);
+const rent = await read("rent/index.html");
+assert(rent.includes("city-prices") && rent.includes('id="root"'), "Missing rental demo");
+assert(page.includes('id="examples"') && page.includes('id="install"'), "Missing buying guide");
+assert(page.includes('href="./download/avitolog-chrome.zip"'), "Missing download link");
+for (const html of [page, rent]) {
+  assert(!/<(script|img|source)\b[^>]*\bsrc(?:set)?="(?!\.\.?\/guide\/)/i.test(html), "Unexpected external asset");
+  for (const [, file] of html.matchAll(/(?:href|src|srcset)="\.\.?\/guide\/([^"]+)"/g)) {
+    assert(file && assets.includes(file), "Broken asset reference: " + file);
+  }
 }
-assert(assets.some(name => name.startsWith("moscow-mobile-")), "Missing portrait skyline");
-assert(assets.some(name => name.startsWith("new-home-")), "Missing guide image");
-const cover = page.match(/<img[^>]+src="\.\/(guide\/moscow-[^"]+\.webp)"/);
-assert(cover?.[1], "Missing cover image");
+for (const stem of ["moscow-mobile", "new-home", "goods"]) {
+  assert(assets.some(name => name.startsWith(stem + "-")), "Missing illustration " + stem);
+}
+const cover = page.match(/<img[^>]+src="\.\/(guide\/market-[^"]+\.webp)"/);
+const city = rent.match(/<img[^>]+src="\.\.\/(guide\/moscow-[^"]+\.webp)"/);
+assert(cover?.[1] && city?.[1], "Missing cover image");
 assert(page.includes("<!-- social-cover -->"), "Missing share metadata");
 const tags = [
   '<meta property="og:image" content="https://cj-isus.github.io/avitolog/' + cover[1] + '">',
-  '<meta property="og:image:alt" content="Три дома в летнем московском дворе">',
+  '<meta property="og:image:alt" content="Ноутбук, наушники и фотоаппарат в одной коробке. Рядом рыжий кот.">',
   '<meta name="twitter:card" content="summary_large_image">',
   '<link rel="preload" href="./guide/' + font + '" as="font" type="font/woff2" crossorigin>',
 ];
 await writeFile(new URL("index.html", output), page.replace("<!-- social-cover -->", tags.join("\n  ")));
-console.log("Built the illustrated landing and the offline comparison in site-dist.");
+await writeFile(new URL("rent/index.html", output), rent.replace("/assets/moscow.webp", "/" + city[1]));
+await buildShop();
+console.log("Built shopping guide, Chrome ZIP, web app and both versions of the rental example.");
