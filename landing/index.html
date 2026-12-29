@@ -2,96 +2,120 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Авитолог — сколько стоит въехать в квартиру</title>
-  <meta name="description" content="Сравните три квартиры по сумме на въезд и расходам за год. Проверьте, как залог и комиссия влияют на выбор. Бесплатное демо без регистрации.">
-  <meta name="theme-color" content="#0c2822">
-  <meta property="og:title" content="Авитолог · Сколько стоит въехать?">
-  <meta property="og:description" content="Три квартиры, бюджет 125 000 ₽ и один вопрос собственнику. Попробуйте сравнение в браузере.">
-  <meta property="og:image" content="https://cj-isus.github.io/avitolog/guide/1643383.jpg">
-  <link rel="icon" href="./guide/house.svg">
-  <link rel="preload" as="font" type="font/woff2" href="./guide/onest.woff2" crossorigin>
-  <link rel="stylesheet" href="./guide/style.css">
-  <script defer src="./guide/landing.js"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#e0f1ff">
+  <title>Авитолог — сравнение квартир в аренду</title>
+  <meta name="description" content="Сравните три квартиры в Москве. Проверьте, хватит ли денег на въезд с залогом и комиссией и сколько вы заплатите за год.">
+  <link rel="icon" href="./assets/house.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://cj-isus.github.io/avitolog/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Авитолог — какую квартиру снять?">
+  <meta property="og:description" content="Сравните три квартиры по сумме на въезд и расходам за год.">
+  <!-- social-cover -->
+  <script type="module" src="../mvp/demo/main.tsx"></script>
+  <script type="module" src="./assets/landing.js"></script>
+  <link rel="stylesheet" href="./assets/style.css">
 </head>
-<body>
-<a class="skip" href="#main">К содержанию</a>
-<header class="wrap">
-  <a class="brand" href="./"><img src="./guide/house.svg" alt="" width="36" height="36">Авитолог</a>
-  <nav aria-label="Навигация">
-    <a href="#start">Инструкция</a>
-    <a href="#faq">Вопросы</a>
-    <a class="git" href="https://github.com/cj-isus/avitolog">GitHub <span aria-hidden="true">↗</span></a>
-  </nav>
-</header>
-<main id="main">
-  <section class="wrap hero" aria-labelledby="title">
-    <div class="lead">
-      <p class="eyebrow"><i></i> Сравнение квартир в аренду</p>
-      <h1 id="title">Сколько стоит<br><em>въехать?</em></h1>
-      <p class="intro">Авитолог складывает аренду, залог и комиссию. Сразу видно, на какую квартиру хватит денег сейчас и где дешевле жить весь год.</p>
-      <div class="actions">
-        <a class="cta" href="./demo/">Сравнить квартиры <span aria-hidden="true">→</span></a>
-        <a class="subtle" href="#start">Как пользоваться <span aria-hidden="true">↓</span></a>
-      </div>
-      <p class="note">Три вымышленные квартиры · Без регистрации</p>
+<body class="city-page" id="top">
+  <a class="skip-city" href="#compare">Перейти к сравнению</a>
+  <header class="mast">
+    <div class="page-width mast-inner">
+      <a class="wordmark" href="./" aria-label="Авитолог, главная">
+        <img src="./assets/house.svg" alt="" width="37" height="37">Авитолог
+      </a>
+      <button class="menu-switch" aria-label="Меню" aria-expanded="false" aria-controls="main-menu" hidden>
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h18"/><path d="M3 16h18"/></svg>
+      </button>
+      <nav id="main-menu" aria-label="Навигация">
+        <a href="#compare">Сравнение</a>
+        <a href="#start">Как пользоваться</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+      <a class="source" href="https://github.com/cj-isus/avitolog">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 .8A11.4 11.4 0 0 0 8.4 23c.57.1.78-.24.78-.54v-2.12c-3.17.69-3.84-1.34-3.84-1.34-.52-1.31-1.27-1.66-1.27-1.66-1.03-.71.09-.7.09-.7 1.14.08 1.74 1.17 1.74 1.17 1.02 1.74 2.66 1.24 3.31.95.1-.73.4-1.24.72-1.52-2.53-.28-5.2-1.27-5.2-5.63 0-1.25.44-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.17a10.9 10.9 0 0 1 5.72 0c2.17-1.48 3.13-1.17 3.13-1.17.62 1.57.23 2.73.11 3.02.74.8 1.18 1.82 1.18 3.07 0 4.38-2.67 5.34-5.22 5.62.41.36.78 1.05.78 2.12v3.11c0 .3.2.65.79.54A11.4 11.4 0 0 0 12 .8Z"/></svg>
+        GitHub
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 16 16 4M5 4h11v11"/></svg>
+      </a>
     </div>
-    <div class="sample">
-      <div class="photo">
-        <img src="./guide/1643383.jpg" width="660" height="460" alt="Светлая гостиная с кухней в квартире на Академической" fetchpriority="high">
-        <span class="limit">Бюджет на въезд <b>125 000 ₽</b></span>
-        <div class="label"><h2>Академическая</h2><p>1-комнатная · 38 м² · 5 этаж</p></div>
+  </header>
+  <main>
+    <section class="city" aria-labelledby="city-title">
+      <picture class="city-art">
+        <source media="(max-width: 640px)" srcset="./assets/moscow-mobile.webp" width="971" height="1619">
+        <img src="./assets/moscow.webp" alt="" width="1774" height="887" fetchpriority="high">
+      </picture>
+      <div class="city-copy">
+        <h1 id="city-title">Какую квартиру снять?</h1>
+        <p>На метках — суммы при въезде. Нажмите на&nbsp;цену, чтобы увидеть аренду, залог и&nbsp;комиссию.</p>
+        <a class="action" href="#compare">Сравнить квартиры
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>
+        </a>
       </div>
-      <div class="calc">
-        <div class="fees"><div>Аренда <b>52 000 ₽</b></div><div>Залог <b>52 000 ₽</b></div><div>Комиссия <b id="fee">26 000 ₽</b></div></div>
-        <div class="total" aria-live="polite" aria-atomic="true">
-          <div>При въезде<strong id="due">130 000 ₽</strong></div>
-          <span id="status">Не хватает 5 000 ₽</span>
-        </div>
-        <div class="toggle" hidden>
-          <span id="choose">Измените комиссию</span>
-          <div role="group" aria-labelledby="choose"><!-- options --></div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <div class="paper">
-    <section id="start" class="wrap section" aria-labelledby="steps">
-      <p class="eyebrow">Инструкция · 1 минута</p>
-      <h2 id="steps">Как выбрать квартиру</h2>
-      <ol>
-        <li>
-          <div class="example first"><span>Бюджет на въезд</span><strong>125 000 ₽</strong><span class="term">12 мес. ⌄</span></div>
-          <h3>Задайте бюджет</h3>
-          <p>Откройте сравнение. Вверху укажите, сколько готовы заплатить при подписании договора. Для примера оставьте 125 000 ₽ и срок 12 месяцев.</p>
-        </li>
-        <li>
-          <div class="example second"><span>Сокол · Комиссия</span><div class="values"><span>0%</span><span>30%</span><b>50%</b><span>100%</span></div></div>
-          <h3>Уточните комиссию</h3>
-          <p>У «Сокола» пока указано «от 96 000 ₽». Внизу страницы есть вопрос собственнику. Представьте, что он ответил «50%». Нажмите «Указать», выберите 50% и нажмите «Применить».</p>
-        </li>
-        <li>
-          <div class="example last"><div>Сокол <b>600 000 ₽</b></div><i></i><div>Профсоюзная <b>720 000 ₽</b></div><i></i></div>
-          <h3>Сравните расходы</h3>
-          <p>В обе квартиры можно въехать за 120 000 ₽. За год «Сокол» сэкономит 120 000 ₽. Смените срок на один месяц и посмотрите, как разовая комиссия меняет выбор.</p>
-        </li>
-      </ol>
-      <a class="cta" href="./demo/">Попробовать в демо <span aria-hidden="true">→</span></a>
+      <nav id="city-prices" aria-label="Квартиры и суммы при въезде"></nav>
     </section>
-  </div>
-  <section id="faq" class="wrap section faq" aria-labelledby="questions">
-    <div><p class="eyebrow">О расчёте и данных</p><h2 id="questions">Частые<br> вопросы</h2></div>
-    <div>
-      <details open><summary>Почему залог учитывается только при въезде?</summary><p>Залог нужно внести при подписании договора. В этом примере мы предполагаем, что при выезде его вернут полностью. Поэтому в расходах за срок остаются аренда за все месяцы и разовая комиссия. Дополнительные платежи в примере равны нулю.</p></details>
-      <details><summary>Что делать, если собственник назвал другую сумму?</summary><p>Нажмите на комиссию в карточке и введите новое значение. Если пока неясно, какая сумма верна, отметьте это в редакторе. Обе версии появятся в вопросе собственнику. После уточнения укажите подтверждённую сумму.</p></details>
-      <details><summary>Это реальные объявления?</summary><p>Все три квартиры вымышлены. Демо не подключается к Авито. Вопрос можно скопировать, приложение само его никому не отправляет.</p></details>
-      <details><summary>Где хранятся изменения?</summary><p>Бюджет и комиссии сохраняются в этом браузере. Срок выбирается для каждой вкладки отдельно. Если в другой вкладке данные уже изменились, редактор предупредит об этом. «Сбросить демо» вернёт исходный пример.</p></details>
-      <details><summary>Можно пользоваться без интернета?</summary><p><a href="./demo/index.html" download="Avitolog.html">Скачайте демо одним HTML-файлом</a> и откройте его в современном браузере. В локальных файлах сохранение между сеансами зависит от настроек браузера.</p></details>
+    <section class="compare-wrap" id="compare" tabindex="-1" aria-label="Сравнение квартир">
+      <div id="root"></div>
+      <noscript><p>Включите JavaScript, чтобы менять условия аренды. Ниже есть пример расчёта.</p></noscript>
+    </section>
+    <section class="walkthrough" id="start" aria-labelledby="start-title">
+      <div class="page-width walk-layout">
+        <figure>
+          <img loading="lazy" src="./assets/new-home.webp" width="1122" height="1402" alt="Рыжий кот на коробке у открытого окна. Внизу тот же московский двор.">
+        </figure>
+        <div class="walk-copy">
+          <h2 id="start-title">Как пользоваться</h2>
+          <p>Допустим, вы ищете квартиру на год. На&nbsp;первый платёж есть 125&nbsp;000&nbsp;₽.</p>
+          <ol>
+            <li><h3>Проверьте сумму на въезд</h3>
+              <p>С учётом залога и комиссии на «Профсоюзной» понадобится 120&nbsp;000&nbsp;₽. На «Академической» не хватит 5&nbsp;000&nbsp;₽.</p>
+            </li>
+            <li><h3>Узнайте комиссию</h3>
+              <p>Под карточками есть вопрос собственнику. Допустим, на «Соколе» комиссия составит 50% от&nbsp;месячной платы. Нажмите «Указать», выберите 50% и нажмите «Применить».</p>
+            </li>
+            <li><h3>Смените срок аренды</h3>
+              <p>Въезд в обе квартиры стоит 120&nbsp;000&nbsp;₽. На месяц выгоднее «Профсоюзная». С&nbsp;третьего месяца выигрывает «Сокол».</p>
+              <table class="example-cost">
+                <caption class="visually-hidden">Расходы после возврата залога при комиссии 50% на «Соколе»</caption>
+                <thead><tr><th scope="col">Метро</th><th scope="col">За месяц</th><th scope="col">За год</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Профсоюзная</th><td><strong>60&nbsp;000&nbsp;₽</strong></td><td>720&nbsp;000&nbsp;₽</td></tr>
+                  <tr><th scope="row">Сокол</th><td>72&nbsp;000&nbsp;₽</td><td><strong>600&nbsp;000&nbsp;₽</strong></td></tr>
+                </tbody>
+              </table>
+            </li>
+          </ol>
+          <a class="ink-link" href="#river">Перейти к «Соколу» <span aria-hidden="true">↑</span></a>
+        </div>
+      </div>
+    </section>
+    <section class="page-width faq-grid" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Частые вопросы</h2>
+      <div>
+        <details><summary>Почему залог учитывается только при въезде?</summary>
+          <p>Залог вносят при подписании договора. Для этого примера мы предполагаем, что его вернут полностью. Поэтому расходы за срок включают только аренду за все месяцы и разовую комиссию. Коммунальные и другие доплаты в примере равны нулю.</p></details>
+        <details><summary>Откуда берётся сумма «от 96 000 ₽»?</summary>
+          <p>На «Соколе» аренда и залог стоят по 48&nbsp;000&nbsp;₽. Комиссию ещё предстоит узнать. Пока сумма неизвестна, квартира не участвует в выборе самого выгодного варианта.</p></details>
+        <details><summary>Что делать, если собственник назвал другую цену?</summary>
+          <p>Нажмите на комиссию и введите новое значение. Если обе суммы требуют проверки, поставьте галочку под полем ввода и примените изменение. В вопросе собственнику появятся обе версии. Когда получите ответ, введите подтверждённую сумму.</p></details>
+        <details><summary>Это реальные объявления?</summary>
+          <p>Три квартиры и условия аренды вымышлены. Авитолог работает с учебным примером, не подключается к Авито и не отправляет сообщения. Текст вопроса можно скопировать.</p></details>
+        <details><summary>Как вернуться к исходным условиям?</summary>
+          <p>Нажмите «Сбросить демо» в разделе сравнения. Изменения бюджета и комиссии хранятся в вашем браузере и обновятся во всех вкладках. Срок аренды выбирается в каждой вкладке отдельно.</p></details>
+        <details><summary>Можно пользоваться без интернета?</summary>
+          <p><a href="./demo/index.html" download="Avitolog.html">Скачайте сравнение одним HTML-файлом</a> и откройте его в браузере. Сохранение изменений между сеансами зависит от настроек браузера.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="city-footer">
+    <div class="page-width">
+      <a href="#top" class="wordmark" aria-label="Авитолог, наверх"><img src="./assets/house.svg" width="32" height="32" alt="">Авитолог</a>
+      <a href="./demo/">Отдельное демо</a>
+      <a href="./demo/index.html" download="Avitolog.html">Скачать HTML</a>
+      <a href="./map.html">База знаний</a>
+      <a href="./prototype/">Первый прототип</a>
+      <a href="https://github.com/cj-isus/avitolog">GitHub ↗</a>
     </div>
-  </section>
-</main>
-<footer class="wrap"><a class="brand" href="./"><img src="./guide/house.svg" alt="" width="30" height="30">Авитолог</a>
-  <a href="./map.html">База знаний</a><a href="./prototype/">Первый прототип</a>
-  <a href="https://github.com/cj-isus/avitolog">Исходный код ↗</a>
-</footer>
-</body></html>
+  </footer>
+</body>
+</html>

@@ -1,16 +1,25 @@
-const controls = document.querySelector(".toggle");
-const options = controls.querySelectorAll("button");
-const statusLabel = document.querySelector("#status");
+const switcher = document.querySelector(".menu-switch");
+const mast = document.querySelector(".mast");
+const nav = document.getElementById("main-menu");
 
-function select(option) {
-  const { fee, due, balance, fits } = option.dataset;
-  for (const button of options) button.setAttribute("aria-pressed", String(button === option));
-  document.querySelector("#fee").textContent = fee;
-  document.querySelector("#due").textContent = due;
-  statusLabel.textContent = balance;
-  statusLabel.classList.toggle("fits", fits === "true");
+function toggle(open) {
+  switcher.setAttribute("aria-expanded", String(open));
+  mast.classList.toggle("menu-open", open);
 }
 
-for (const button of options) button.addEventListener("click", () => select(button));
-select(controls.querySelector('[aria-pressed="true"]'));
-controls.hidden = false;
+switcher.hidden = false;
+matchMedia("(max-width:790px)").addEventListener("change", () => toggle(false));
+switcher.addEventListener("click", () => toggle(!mast.classList.contains("menu-open")));
+nav.addEventListener("click", () => toggle(false));
+document.addEventListener("pointerdown", event => {
+  if (!mast.contains(event.target)) toggle(false);
+});
+mast.addEventListener("focusout", event => {
+  if (!mast.contains(event.relatedTarget)) toggle(false);
+});
+mast.addEventListener("keydown", event => {
+  if (event.key === "Escape" && mast.classList.contains("menu-open")) {
+    toggle(false);
+    switcher.focus();
+  }
+});

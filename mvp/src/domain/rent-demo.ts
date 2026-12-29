@@ -73,7 +73,7 @@ export function compareDemo(search: Search, months: number) {
     throw new Error("Проверьте срок и бюджет на въезд.");
   const limit = search.moveLimit;
   const rows = search.offers.map(offer => assess(search, offer));
-  const { best, delta } = comparePeriod(search, rows, months);
+  const { best, next, delta } = comparePeriod(search, rows, months);
   const cards = rows.map(row => {
     const { entry, entryIncomplete } = budgetPosition(search, row);
     const spent = periodCost(row, months);
@@ -95,5 +95,5 @@ export function compareDemo(search: Search, months: number) {
     ? "Здравствуйте! Подскажите, какая комиссия за квартиру у метро «" + title + "» в рублях? Есть ли другие платежи при въезде, кроме первого месяца и залога?"
     : "Здравствуйте! Правильно понимаю, что за квартиру у метро «" + title + "» при въезде нужно " +
       money(ask.entry) + ", из них " + money(ask.row.deposit!) + " — возвратный залог? При каких условиях он возвращается полностью?";
-  return { cards, winner, delta, ask, question };
+  return { cards, winner, runnerUp: next?.offer.title, delta, ask, question };
 }

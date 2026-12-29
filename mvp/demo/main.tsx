@@ -7,4 +7,7 @@ import "../src/styles/base.css";
 import "../src/styles/primitives.css";
 import "../src/styles/rent-demo.css";
 
-createRoot(document.getElementById("root")!).render(<StrictMode><RentDemo /></StrictMode>);
+const skyline = document.getElementById("city-prices");
+createRoot(document.getElementById("root")!).render(
+  <StrictMode><RentDemo skyline={skyline} /></StrictMode>,
+);

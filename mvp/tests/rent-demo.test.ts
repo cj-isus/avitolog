@@ -47,6 +47,21 @@ test("Демо аренды • граница бюджета, нулевая и
   assert.ok(tight.cards.every(c=>c.status==="over"));
 });
 
+test("Инструкция • при комиссии 50% у Сокола расходы сравняются на второй месяц", ()=>{
+  const initial = initialDemo();
+  assert.equal(compareDemo(initial, 12).runnerUp, undefined);
+  const search = changeDemo(initial, fee, "50", "percent");
+  const month = compareDemo(search, 1);
+  const year = compareDemo(search, 12);
+  assert.deepEqual(month.cards.slice(1).map(c => c.entry), [120000, 120000]);
+  assert.deepEqual(month.cards.slice(1).map(c => c.spent), [60000, 72000]);
+  assert.deepEqual(year.cards.slice(1).map(c => c.spent), [720000, 600000]);
+  assert.equal(month.runnerUp, "Сокол");
+  assert.equal(year.runnerUp, "Профсоюзная");
+  assert.equal(compareDemo(search, 2).delta, 0);
+  assert.equal(compareDemo(search, 3).winner?.row.offer.id, "river");
+});
+
 test("Демо аренды • спорные суммы сохраняются до подтверждения", async ()=>{
   const db = new WorkspaceDB("test-dispute-" + crypto.randomUUID());
   try {

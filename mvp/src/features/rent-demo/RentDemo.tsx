@@ -1,6 +1,7 @@
-import { useRef, useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { createPortal } from "react-dom";
 import { useLiveQuery } from "dexie-react-hooks";
-import { Check, CheckCircle2, ChevronDown, CircleHelp, Copy, Info, MessageSquareText, Pencil, RotateCcw, Wallet, MinusCircle } from "lucide-react";
+import { ArrowDownRight, Check, CheckCircle2, ChevronDown, CircleHelp, Copy, Info, MessageSquareText, Pencil, RotateCcw, Wallet, MinusCircle } from "lucide-react";
 import { Button } from "../../components/ui/Button";
 import { Editor, type Panel } from "./Editor";
 import { compareDemo, flats, initialDemo } from "../../domain/rent-demo";
@@ -10,6 +11,7 @@ import { money } from "../../lib/presentation";
 import first from "../../../public/examples/1643383.jpg";
 import second from "../../../public/examples/1571468.jpg";
 import third from "../../../public/examples/6585759.jpg";
+import mark from "../../../../landing/assets/house.svg?inline";
 
 const pictures = [first,second,third];
 const badges = {best:"Лучший выбор",fits:"В бюджете",over:"Выше бюджета",unknown:"Нужно уточнить"};
@@ -17,7 +19,11 @@ type Comparison = ReturnType<typeof compareDemo>;
 type Card = Comparison["cards"][number];
 type Launch = (event: MouseEvent<HTMLButtonElement>, edit: Panel["edit"])=>void;
 
-function Apartment({card, index, months, launch}: {card: Card; index:number; months:number; launch:Launch}) {
+type SectionHeading = "h2" | "h3";
+
+function Apartment({card, index, months, launch, Heading}: {
+  card: Card; index: number; months: number; launch: Launch; Heading: SectionHeading;
+}) {
   const { row, difference, status, entryIncomplete } = card;
   const { offer, deposit, commission } = row;
   const terms = offer.terms.costs;
@@ -29,7 +35,7 @@ function Apartment({card, index, months, launch}: {card: Card; index:number; mon
     <div className="rent-image">
       <img src={pictures[index]} alt="" width="660" height="460"/>
       <span className="rent-badge"><BadgeIcon size={15}/>{badges[status]}</span>
-      <div className="rent-name"><h2>{offer.title}</h2><p>{flats[index]!.details}</p></div>
+      <div className="rent-name"><Heading>{offer.title}</Heading><p>{flats[index]!.details}</p></div>
     </div>
     <div className="rent-body">
       <span className="rent-caption">При въезде</span>
@@ -48,7 +54,7 @@ function Apartment({card, index, months, launch}: {card: Card; index:number; mon
   </article>;
 }
 
-function OwnerQuestion({result}: {result: Comparison}) {
+function OwnerQuestion({result, Heading}: {result: Comparison; Heading: SectionHeading}) {
   const [copy,setCopy]=useState<"idle"|"done"|"error">("idle");
   const text = useRef<HTMLParagraphElement>(null);
   async function copyText(){
@@ -57,7 +63,7 @@ function OwnerQuestion({result}: {result: Comparison}) {
   }
   return <section className="rent-question" aria-labelledby="owner-title">
     <span className="rent-chat"><MessageSquareText size={23}/></span>
-    <div><h2 id="owner-title">Что спросить у собственника · {result.ask.row.offer.title}</h2>
+    <div><Heading id="owner-title">Что спросить у собственника · {result.ask.row.offer.title}</Heading>
       <p ref={text}>{result.question}</p>
       {copy==="error" && <p role="alert">Текст выделен. Скопируйте его вручную.</p>}</div>
     <Button variant="secondary" onClick={copyText} aria-live="polite">
@@ -66,16 +72,40 @@ function OwnerQuestion({result}: {result: Comparison}) {
   </section>;
 }
 
-function Hint({result, months}:{result:Comparison; months:number}) {
-  const {winner, delta, cards} = result;
-  const count=cards.filter(c=>c.row.ready).length;
-  if (!winner) return <p>{cards.some(c=>c.status==="unknown") ? "Пока нет подтверждённого варианта в бюджете. Уточните комиссию." : "Все квартиры выше бюджета. Измените бюджет или комиссию."}</p>;
-  return <p><strong>{winner.row.offer.title}</strong>{count === 1 ? " — единственная квартира с известной суммой в бюджете." :
-    delta > 0 ? " — экономия " + money(delta) + " за " + months + " мес. по сравнению со следующим вариантом в бюджете." :
-    " — минимальные расходы за выбранный срок."}</p>;
+function Hint({result, months}: {result: Comparison; months: number}) {
+  const {winner, runnerUp, delta, cards} = result;
+  if (!winner) return <p>{cards.some(c => c.status === "unknown")
+    ? "Чтобы проверить бюджет, сначала уточните комиссию."
+    : "Все квартиры выше бюджета. Измените бюджет или комиссию."}</p>;
+  const name = <strong>«{winner.row.offer.title}»</strong>;
+  if (!runnerUp) return <p>Пока в бюджет точно укладывается только {name}.</p>;
+  const period = months === 1 ? "За месяц" : months === 12 ? "За год" : months === 24 ? "За два года" : "За " + months + " мес.";
+  if (delta === 0) return <p>{period} {name} и «{runnerUp}» обойдутся в одну сумму.</p>;
+  return <p>{period} {name} обойдётся на <strong>{money(delta)}</strong> дешевле, чем «{runnerUp}».</p>;
 }
 
-export function RentDemo(){
+function CityPrices({cards}: { cards: Card[] }) {
+  return <>{cards.map(({row, entry, entryIncomplete, winner}, index) => (
+    <a className={"city-pin pin-" + row.offer.id + (winner ? " pin-choice" : "")}
+      href={"#" + row.offer.id} key={row.offer.id}
+      aria-label={row.offer.title + ", при въезде " + (entryIncomplete ? "от " : "") + money(entry) +
+        ", аренда " + money(row.offer.terms.costs.price) + " в месяц" +
+        (winner ? ", лучший вариант за срок" : "") + ". Показать расчёт"}>
+      <span className={entry >= 1_000_000 ? "pin-label pin-large" : "pin-label"}>
+        <span className="pin-photo" aria-hidden="true">
+          <img src={pictures[index]} width="660" height="460" alt="" fetchPriority="low"/>
+          <span>{money(row.offer.terms.costs.price)} в месяц</span>
+        </span>
+        <span>{row.offer.title}</span>
+        <strong>{entryIncomplete && "от "}{money(entry)}</strong>
+        <ArrowDownRight size={17} aria-hidden="true"/>
+      </span>
+      <span className="pin-dot" aria-hidden="true"/>
+    </a>
+  ))}</>;
+}
+
+export function RentDemo({skyline = null}: {skyline?: HTMLElement | null}){
   const [retry, refresh] = useState(0);
   const state = useLiveQuery(async()=>{
     try { return {search:await readDemo(demoDB)}; }
@@ -86,10 +116,24 @@ export function RentDemo(){
   const [months, setMonths] = useState(12);
   const returnTo = useRef<HTMLElement|null>(null);
   const current = local ?? state?.search;
-  if (!current) return <main className="rent-loading" role="status">{!state ? "Открываю сравнение…" :
-    <><h1>Не удалось прочитать данные демо</h1><p>Можно продолжить без сохранения. Личные подборы не затронуты.</p>
+  const Surface = skyline ? "div" : "main";
+  const Title = skyline ? "h2" : "h1";
+  const Heading = skyline ? "h3" : "h2";
+  const ready = Boolean(current);
+  useEffect(() => {
+    // The asynchronously loaded comparison moves every section below it.
+    const anchor = location.hash.slice(1);
+    const inCard = flats.some(flat => flat.id === anchor);
+    if (ready && (anchor === "start" || anchor === "faq" || inCard)) {
+      const target = document.getElementById(anchor);
+      target?.scrollIntoView({block:"start", behavior:"instant"});
+      if (inCard && document.activeElement === document.body) target?.focus({preventScroll:true});
+    }
+  }, [ready]);
+  if (!current) return <Surface className="rent-loading" role="status">{!state ? "Открываю сравнение…" :
+    <><Title>Не удалось прочитать данные демо</Title><p>Можно продолжить без сохранения. Личные подборы не затронуты.</p>
       <Button onClick={()=>refresh(n=>n+1)}>Повторить</Button> <Button variant="primary" onClick={()=>setLocal(initialDemo())}>Открыть без сохранения</Button></>}
-  </main>;
+  </Surface>;
   const result = compareDemo(current, months);
   const launch: Launch = (e, edit)=>{returnTo.current=e.currentTarget;setPanel({edit,base:current});};
   async function save(next: Search){
@@ -98,19 +142,24 @@ export function RentDemo(){
     if(panel?.edit.kind==="reset")setMonths(12);
     setPanel(undefined);
   }
-  return <>
-    <header className="rent-top"><div className="rent-width">
-      <div className="rent-logo"><svg width="35" height="35" viewBox="0 0 40 40" aria-hidden="true">
-        <rect width="40" height="40" rx="12" fill="currentColor"/><path d="M8 19 20 9l12 10v12h-9v-9h-6v9H8Z" fill="#c4f686"/>
-      </svg>Авитолог</div><span className="rent-demo-tag">Демо</span>
+  const tools = (
       <nav aria-label="Демонстрация">
         <Button variant="ghost" aria-label="Как считаем" onClick={e=>launch(e,{kind:"help"})}><CircleHelp size={18}/><span>Как считаем</span></Button>
         <Button variant="ghost" aria-label="Сбросить демо" onClick={e=>launch(e,{kind:"reset"})}><RotateCcw size={17}/><span>Сбросить демо</span></Button>
       </nav>
-    </div></header>
-    <main className="rent-width" id="workspace-content">
+  );
+  return <>
+    {skyline ? createPortal(<CityPrices cards={result.cards}/>,skyline) : (
+      <header className="rent-top"><div className="rent-width">
+        <div className="rent-logo"><img width="35" height="35" src={mark} alt=""/>Авитолог</div>
+        <span className="rent-demo-tag">Демо</span>
+        {tools}
+      </div></header>
+    )}
+    <Surface className="rent-width" id="workspace-content">
+      {skyline && <div className="rent-top rent-embedded"><Title>Три квартиры в Москве</Title>{tools}</div>}
       <section className="rent-intro">
-        <div><h1>Сравнение квартир</h1><div aria-live="polite"><Hint result={result} months={months}/></div></div>
+        <div>{!skyline && <Title>Сравнение квартир</Title>}<div aria-live="polite"><Hint result={result} months={months}/></div></div>
         <div className="rent-controls">
           <button className="rent-budget" onClick={e=>launch(e,{kind:"limit"})}><Wallet size={20}/>
             <span>Бюджет на въезд<strong>{money(current.moveLimit!)}</strong></span><Pencil size={15}/></button>
@@ -130,12 +179,12 @@ export function RentDemo(){
           </a>)}
       </nav>
       <section className="rent-cards" aria-label="Три квартиры">
-        {result.cards.map((card,index)=><Apartment key={card.row.offer.id} {...{card,index,months,launch}}/>)}
+        {result.cards.map((card,index)=><Apartment key={card.row.offer.id} {...{card,index,months,launch,Heading}}/>)}
       </section>
       <p className="rent-note"><Info size={16}/> Залог нужен при въезде. В расходах за срок считаем, что его вернут полностью.</p>
-      <OwnerQuestion key={result.question} result={result}/>
+      <OwnerQuestion key={result.question} result={result} Heading={Heading}/>
       <footer>Все объявления вымышлены. Изменения в демо не затрагивают личные подборы.</footer>
-    </main>
+    </Surface>
     {panel && <Editor key={panel.base.revision} panel={panel} months={months} current={current} returnTo={returnTo}
       close={()=>setPanel(undefined)} refresh={()=>setPanel({...panel,base:current})} save={save}/>}
   </>;

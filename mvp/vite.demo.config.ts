@@ -1,10 +1,12 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { fileURLToPath } from "node:url";
 
 export default defineConfig({
   root: "demo", base: "./", publicDir: false,
   plugins: [react(), {
     name: "demo-license-inventory",
+    apply: (_config, { mode }) => mode !== "landing",
     generateBundle(_, bundle) {
       const dependencies = new Set<string>();
       for (const chunk of Object.values(bundle)) {
@@ -18,6 +20,9 @@ export default defineConfig({
     },
   }],
   build: { outDir: "../demo-dist", emptyOutDir: true, assetsInlineLimit: 100_000, sourcemap: false },
-  server: { host: "127.0.0.1", port: 4192, strictPort: true, fs: { allow: [process.cwd()] } },
+  server: {
+    host: "127.0.0.1", port: 4192, strictPort: true,
+    fs: { allow: [process.cwd(), fileURLToPath(new URL("../landing/", import.meta.url))] },
+  },
   preview: { host: "127.0.0.1", port: 4193, strictPort: true },
 });
